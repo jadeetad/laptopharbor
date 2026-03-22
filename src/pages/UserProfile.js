@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import '../styles/UserProfile.css';
+import { useAuth } from '../context/AuthContext';
 
 const AVATARS = [
   { id:1,  bg:'#0a0a14', color:'#1a1aff' },
@@ -26,6 +27,7 @@ const NAV_ITEMS = [
 
 export default function UserProfile() {
   const navigate = useNavigate();
+  const { signOut } = useAuth();
   const [activeNav, setActiveNav] = useState('profile');
   const [selectedAvatar, setSelectedAvatar] = useState(1);
   const [showPicker, setShowPicker] = useState(false);
@@ -109,10 +111,10 @@ export default function UserProfile() {
               </button>
             ))}
           </nav>
-          <button className="up-logout-btn">
-            <svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9"/></svg>
-            Sign Out
-          </button>
+          <button className="up-logout-btn" onClick={() => { signOut(); navigate('/'); }}>
+  <svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9"/></svg>
+  Sign Out
+</button>
         </div>
 
         <div className="up-main">

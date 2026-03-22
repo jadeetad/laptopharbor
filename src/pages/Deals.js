@@ -1,3 +1,4 @@
+import AuthModal from '../components/AuthModal';
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import '../styles/Deals.css';
@@ -64,30 +65,7 @@ export default function Deals() {
   return (
     <div className="deals-root">
 
-      {modalOpen && (
-        <div className="modal-overlay" onClick={e => e.target === e.currentTarget && closeModal()}>
-          <div className="auth-modal">
-            <button className="modal-x" onClick={closeModal}><svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
-            <div className="auth-side">
-              <div className="auth-lbl">Welcome back</div><div className="auth-title">Sign in</div>
-              <div className="auth-field"><label>Email</label><input type="email" placeholder="you@example.com"/></div>
-              <div className="auth-field"><label>Password</label><input type="password" placeholder="••••••••"/></div>
-              <div className="auth-forgot"><a href="#">Forgot password?</a></div>
-              <button className="auth-btn">Sign In</button>
-              <div className="auth-hint">No account? <a href="#">Create one →</a></div>
-            </div>
-            <div className="auth-side auth-side-right">
-              <div className="auth-lbl">New here</div><div className="auth-title">Create account</div>
-              <div className="auth-field"><label>Full name</label><input type="text" placeholder="Your name"/></div>
-              <div className="auth-field"><label>Email</label><input type="email" placeholder="you@example.com"/></div>
-              <div className="auth-field"><label>Password</label><input type="password" placeholder="••••••••"/></div>
-              <div className="auth-field"><label>Confirm</label><input type="password" placeholder="••••••••"/></div>
-              <button className="auth-btn" style={{marginTop:'6px'}}>Create Account</button>
-              <div className="auth-hint">Have an account? <a href="#">Sign in →</a></div>
-            </div>
-          </div>
-        </div>
-      )}
+     {modalOpen && <AuthModal onClose={closeModal}/>}
 
       <nav className="navbar">
         <a href="/" className="nav-logo">
@@ -112,7 +90,14 @@ export default function Deals() {
           <button className="nav-icon-btn"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></button>
           <button className="nav-icon-btn" onClick={!isLoggedIn ? openModal : undefined}><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg></button>
           <button className="nav-icon-btn" onClick={!isLoggedIn ? openModal : undefined}><svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg></button>
-          <button className="btn-signin" onClick={openModal}>Sign In</button>
+          {isLoggedIn ? (
+  <div className="nav-user-menu">
+    <a href="/profile" className="btn-signin" style={{textDecoration:'none'}}>My Account</a>
+    <a href="/cart" className="btn-signin" style={{background:'transparent', color:'var(--ink)', border:'1px solid var(--border2)', textDecoration:'none'}}>Cart</a>
+  </div>
+) : (
+  <button className="btn-signin" onClick={openModal}>Sign In</button>
+)}
         </div>
       </nav>
 

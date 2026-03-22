@@ -31,7 +31,6 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--ink);over
 .sp-main{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start;}
 .sp-section-title{font-family:'Syne',sans-serif;font-size:20px;font-weight:700;letter-spacing:-0.5px;color:var(--ink);margin-bottom:24px;}
 .sp-form-col{background:white;border:1px solid var(--border);border-radius:20px;padding:32px;}
-.sp-faq-col{}
 .sp-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px;}
 .sp-field{display:flex;flex-direction:column;gap:6px;margin-bottom:14px;}
 .sp-field label{font-size:11px;font-weight:500;color:var(--ink3);letter-spacing:0.03em;}

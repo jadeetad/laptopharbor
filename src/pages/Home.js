@@ -1,7 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react';
-import '../styles/Home.css';
 import { useNavigate } from 'react-router-dom';
-
+import '../styles/Home.css';
+import { useAuth } from '../context/AuthContext';
+import AuthModal from '../components/AuthModal';
 const BRANDS = ['Dell','Apple','Lenovo','ASUS','HP','Acer','MSI','Razer','Samsung','LG','Microsoft','Huawei'];
 
 const CATEGORIES = [
@@ -98,7 +99,8 @@ export default function Home() {
   const [modalOpen, setModalOpen]   = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchVal, setSearchVal]   = useState('');
-  const [isLoggedIn]                = useState(false);
+  const { user } = useAuth();
+const isLoggedIn = !!user;
   const [heroSearch, setHeroSearch] = useState('');
   const revealRefs = useRef([]);
   const searchRef  = useRef(null);
@@ -126,34 +128,7 @@ export default function Home() {
   return (
     <div className="lh-root">
 
-      {modalOpen && (
-        <div className="modal-overlay" onClick={e => e.target === e.currentTarget && closeModal()}>
-          <div className="auth-modal">
-            <button className="modal-x" onClick={closeModal}>
-              <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-            </button>
-            <div className="auth-side">
-              <div className="auth-lbl">Welcome back</div>
-              <div className="auth-title">Sign in</div>
-              <div className="auth-field"><label>Email address</label><input type="email" placeholder="you@example.com"/></div>
-              <PasswordField label="Password" placeholder="••••••••"/>
-              <div className="auth-forgot"><a href="#">Forgot password?</a></div>
-              <button className="auth-btn">Sign In</button>
-              <div className="auth-hint">No account? <a href="#">Create one →</a></div>
-            </div>
-            <div className="auth-side auth-side-right">
-              <div className="auth-lbl">New here</div>
-              <div className="auth-title">Create account</div>
-              <div className="auth-field"><label>Full name</label><input type="text" placeholder="Your name"/></div>
-              <div className="auth-field"><label>Email address</label><input type="email" placeholder="you@example.com"/></div>
-              <div className="auth-field"><label>Password</label><input type="password" placeholder="••••••••"/></div>
-              <PasswordField label="Confirm password" placeholder="••••••••"/> 
-              <button className="auth-btn" style={{marginTop:'6px'}}>Create Account</button>
-              <div className="auth-hint">Have an account? <a href="#">Sign in →</a></div>
-            </div>
-          </div>
-        </div>
-      )}
+{modalOpen && <AuthModal onClose={closeModal}/>}
 
       <nav className="navbar">
         <a href="/" className="nav-logo">
@@ -201,7 +176,14 @@ export default function Home() {
             {isLoggedIn && <span className="nav-badge">3</span>}
           </button>
 
-          <button className="btn-signin" onClick={openModal}>Sign In</button>
+          {isLoggedIn ? (
+  <div className="nav-user-menu">
+    <a href="/profile" className="btn-signin" style={{textDecoration:'none'}}>My Account</a>
+    <a href="/cart" className="btn-signin" style={{background:'transparent', color:'var(--ink)', border:'1px solid var(--border2)', textDecoration:'none'}}>Cart</a>
+  </div>
+) : (
+  <button className="btn-signin" onClick={openModal}>Sign In</button>
+)}
         </div>
       </nav>
 
